@@ -267,6 +267,19 @@ class Menubar: ObservableObject {
         return String(format: "%02d:%02d:%02d", hours, minutes, secs)
     }
 
+    private func obtainWorkDuration() -> TimeInterval {
+        let workStartDate = Date(timeIntervalSince1970: workStart)
+        let workEndDate = Date(timeIntervalSince1970: workEnd)
+
+        if isHaveNoonBreak {
+            let noonBreakStartDate = Date(timeIntervalSince1970: noonBreakStartTimeStamp)
+            let noonBreakEndDate = Date(timeIntervalSince1970: noonBreakEndTimeStamp)
+            return workEndDate.timeIntervalSince(noonBreakEndDate) + noonBreakStartDate.timeIntervalSince(workStartDate)
+        } else {
+            return workEndDate.timeIntervalSince(workStartDate)
+        }
+    }
+
     func reload() {
         debugPrint("work start \(workStart)")
         debugPrint("work end \(workEnd)")

@@ -137,3 +137,5 @@
 /* No comment provided by engineer. */
 "💰 %.2f %@ today (%@ left)" = "💰 You have earned %.2f %@ today (%@ left)";
 
+/* No comment provided by engineer. */
+"Auto-start on login" = "Auto-start on login";

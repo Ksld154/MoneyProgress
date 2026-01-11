@@ -44,6 +44,9 @@ struct ContentView: View {
     @AppStorage("wiki.qaq.currencyUnit")
     var __currencyUnit: String = "CNY"
 
+    @AppStorage("wiki.qaq.autoStartOnLogin")
+    var __autoStartOnLogin: Bool = false
+
     @State var workStartTimeStamp: Double = 0
     @State var workEndTimeStamp: Double = 0
 
@@ -65,6 +68,8 @@ struct ContentView: View {
     @State private var isWorkDayInvalid = false
 
     @State private var currencyUnit = "CNY"
+
+    @State private var autoStartOnLogin = false
 
     @State private var openCoinTypePicker = false
 
@@ -108,6 +113,9 @@ struct ContentView: View {
                         Toggle(isOn: $compactMode) {
                             Text("compact mode")
                         }
+                        Toggle(isOn: $autoStartOnLogin) {
+                            Text("Auto-start on login")
+                        }
                         Button {
                             fillInitialData()
                         } label: {
@@ -132,6 +140,7 @@ struct ContentView: View {
                 isHaveNoonBreak = __isHaveNoonBreak
                 currencyUnit = __currencyUnit
                 dayWorkOfMonth = __dayWorkOfMonth
+                autoStartOnLogin = __autoStartOnLogin
             }
         }
         .background(
@@ -192,6 +201,10 @@ struct ContentView: View {
             .onChange(of: currencyUnit) { newValue in
                 __currencyUnit = newValue
                 Menubar.shared.reload()
+            }
+            .onChange(of: autoStartOnLogin) { newValue in
+                __autoStartOnLogin = newValue
+                LaunchAgentManager.shared.setEnabled(newValue)
             }
     }
 

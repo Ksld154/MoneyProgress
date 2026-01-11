@@ -136,3 +136,5 @@
 /* No comment provided by engineer. */
 "💰 %.2f %@ today (%@ left)" = "💰 你今天已赚取 %.2f %@ (剩余 %@)";
 
+/* No comment provided by engineer. */
+"Auto-start on login" = "登录时自动启动";
