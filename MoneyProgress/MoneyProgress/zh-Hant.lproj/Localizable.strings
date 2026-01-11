@@ -129,3 +129,10 @@
 
 /* No comment provided by engineer. */
 "It’s time to get off work, you’re not still working overtime!" = "您已经下班啦，不会还在加班吧！";
+
+/* No comment provided by engineer. */
+"💰 %.2f %@ (%@)" = "💰 %.2f %@ (%@)";
+
+/* No comment provided by engineer. */
+"💰 %.2f %@ today (%@ left)" = "💰 你今天已賺取 %.2f %@ (剩餘 %@)";
+

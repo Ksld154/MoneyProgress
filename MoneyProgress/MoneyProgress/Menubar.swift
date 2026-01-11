@@ -41,6 +41,7 @@ class Menubar: ObservableObject {
     @Published var menubarRunning = false
     @Published var todayPercent: Double = 0
     @Published var todayEarn: Int = 0
+    @Published var timeRemainingString: String = ""
 
     var popover: NSPopover
     var statusItem: NSStatusItem?
@@ -143,10 +144,13 @@ class Menubar: ObservableObject {
         } else if percent >= 1 {
             title = String(format: NSLocalizedString("💰 %.0f available", comment: ""), money)
         } else {
+            let remaining = calculateTimeRemaining()
+            let countdownStr = formatCountdown(remaining)
+
             if compactMode {
-                title = String(format: NSLocalizedString("💰 %.2f yuan", comment: ""), money, currencyUnit)
+                title = String(format: NSLocalizedString("💰 %.2f %@ (%@)", comment: ""), money, currencyUnit, countdownStr)
             } else {
-                title = String(format: NSLocalizedString("💰 You have earned %.2f %@ today", comment: ""), money, currencyUnit)
+                title = String(format: NSLocalizedString("💰 %.2f %@ today (%@ left)", comment: ""), money, currencyUnit, countdownStr)
             }
         }
         statusItem.button?.title = title
@@ -220,6 +224,47 @@ class Menubar: ObservableObject {
             totalWorkTimeInterval = workEndDate.timeIntervalSince(workStartDate)
         }
         return totalWorkTimeInterval
+    }
+
+    private func calculateTimeRemaining() -> TimeInterval {
+        let workEndDate = Date(timeIntervalSince1970: workEnd)
+        let nowDate = Date()
+        let calendar = Calendar.current
+
+        let todayWorkEnd = DateComponents(
+            calendar: calendar,
+            year: calendar.component(.year, from: nowDate),
+            month: calendar.component(.month, from: nowDate),
+            day: calendar.component(.day, from: nowDate),
+            hour: calendar.component(.hour, from: workEndDate),
+            minute: calendar.component(.minute, from: workEndDate),
+            second: 0
+        ).date
+
+        guard let todayWorkEnd = todayWorkEnd else {
+            return 0
+        }
+
+        var remaining: TimeInterval = todayWorkEnd.timeIntervalSince(nowDate)
+
+        if isHaveNoonBreak {
+            let noonBreakStartDate = Date(timeIntervalSince1970: noonBreakStartTimeStamp)
+            let noonBreakEndDate = Date(timeIntervalSince1970: noonBreakEndTimeStamp)
+
+            if nowDate.timeIntervalSince(noonBreakStartDate) >= 0,
+               nowDate.timeIntervalSince(noonBreakEndDate) <= 0 {
+                remaining += noonBreakEndDate.timeIntervalSince(noonBreakStartDate)
+            }
+        }
+
+        return max(0, remaining)
+    }
+
+    private func formatCountdown(_ seconds: TimeInterval) -> String {
+        let hours = Int(seconds) / 3600
+        let minutes = (Int(seconds) % 3600) / 60
+        let secs = Int(seconds) % 60
+        return String(format: "%02d:%02d:%02d", hours, minutes, secs)
     }
 
     func reload() {

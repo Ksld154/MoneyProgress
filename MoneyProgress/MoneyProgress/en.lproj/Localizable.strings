@@ -130,3 +130,10 @@
 /* No comment provided by engineer. */
 "It’s time to get off work, you’re not still working overtime!" = "It’s time to get off work, you’re not still working overtime!";
 
+
+/* No comment provided by engineer. */
+"💰 %.2f %@ (%@)" = "💰 %.2f %@ (%@)";
+
+/* No comment provided by engineer. */
+"💰 %.2f %@ today (%@ left)" = "💰 You have earned %.2f %@ today (%@ left)";
+
